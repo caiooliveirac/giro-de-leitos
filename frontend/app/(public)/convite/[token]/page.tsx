@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Bed, Camera, Check, Clock, Lock, ShieldCheck, X } from 'lucide-react';
 import {
@@ -102,7 +103,9 @@ function initialsOf(name: string): string {
   return (parts[0]![0]! + (parts[1]?.[0] ?? '')).toUpperCase();
 }
 
-export default function InvitePage({ params }: { params: { token: string } }) {
+export default function InvitePage() {
+  // Next 15: `params` da página virou Promise; no client component o token vem do useParams.
+  const params = useParams<{ token: string }>();
   const toast = useToast();
   const [step, setStep] = useState<0 | 1 | 2 | 3 | 4>(0);
   const [preview, setPreview] = useState<InvitePreview | null>(null);
